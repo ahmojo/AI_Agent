@@ -27,6 +27,10 @@ AI_Agent/
 ├── uv.lock                         # Locked dependency versions
 ├── .python-version                 # Python version used for the project
 ├── .gitignore                      # Ignores env files, caches, build outputs, and virtualenvs
+├── tests/                          # Pytest suite for sandboxed file tools and mocked Gemini calls
+├── .github/
+│   ├── workflows/tests.yml         # CI workflow that installs with uv and runs pytest
+│   └── dependabot.yml              # Weekly updates for uv dependencies and GitHub Actions
 ├── functions/
 │   ├── call_function.py            # Dispatches model function calls
 │   ├── get_files_info.py           # Lists files in the permitted working directory
@@ -62,8 +66,12 @@ This project uses Python 3.13.
 
 Dependencies are defined in `pyproject.toml`:
 
-- `google-genai==1.12.1`
-- `python-dotenv==1.1.0`
+- `google-genai==1.75.0`
+- `python-dotenv==1.2.5`
+
+Development dependency:
+
+- `pytest==9.2.0`
 
 ## Setup
 
@@ -92,6 +100,17 @@ With verbose output:
 ```bash
 uv run python main.py "run the calculator tests" --verbose
 ```
+
+## Running tests
+
+Install the project, including the development dependency group, then run the pytest suite:
+
+```bash
+uv sync --dev
+uv run pytest
+```
+
+These tests cover the sandboxed file helpers and mock the Gemini client, so they do not make real API calls and do not need a `GEMINI_API_KEY`. GitHub Actions runs the same `uv sync` and `uv run pytest` commands on pushes and pull requests.
 
 ## Important safety warning
 
